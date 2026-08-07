@@ -2,7 +2,7 @@ import { createBrowserRouter } from 'react-router-dom'
 
 import App, { ClusterSearchApp, StandaloneAIChatApp } from './App'
 import { InitCheckRoute } from './components/init-check-route'
-import { AdminRoute, ProtectedRoute } from './components/protected-route'
+import { ProtectedRoute } from './components/protected-route'
 import { getSubPath } from './lib/subpath'
 import { CRListPage } from './pages/cr-list-page'
 import { HelmChartDetailPage } from './pages/helm-chart-detail-page'
@@ -54,9 +54,9 @@ export const router = createBrowserRouter(
       path: '/settings',
       element: (
         <InitCheckRoute>
-          <AdminRoute>
+          <ProtectedRoute>
             <App />
-          </AdminRoute>
+          </ProtectedRoute>
         </InitCheckRoute>
       ),
       children: [
@@ -86,11 +86,7 @@ export const router = createBrowserRouter(
         },
         {
           path: 'settings',
-          element: (
-            <AdminRoute>
-              <SettingsPage />
-            </AdminRoute>
-          ),
+          element: <SettingsPage />,
         },
         {
           path: 'crds/:crd',

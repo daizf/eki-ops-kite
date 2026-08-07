@@ -18,7 +18,7 @@ func CanAccess(user model.User, resource, verb, cluster, namespace string) bool 
 		if match(role.Clusters, cluster) &&
 			match(role.Namespaces, namespace) &&
 			match(role.Resources, resource) &&
-			match(role.Verbs, verb) {
+			(match(role.Verbs, verb) || (verb == string(common.VerbPatch) && match(role.Verbs, string(common.VerbUpdate)))) {
 			klog.V(1).Infof("RBAC Check - User: %s, OIDC Groups: %v, Resource: %s, Verb: %s, Cluster: %s, Namespace: %s, Hit Role: %v",
 				user.Key(), user.OIDCGroups, resource, verb, cluster, namespace, role.Name)
 			return true
@@ -184,4 +184,24 @@ func UserHasRole(user model.User, roleName string) bool {
 		}
 	}
 	return false
+}
+
+// IsApprover checks if user has the approver role
+func IsApprover(user model.User) bool {
+	return UserHasRole(user, model.DefaultApproverRole.Name)
+}
+
+// CanApproveRequest checks if user can approve a specific request.
+// Admin can approve any request. Approver can approve requests assigned to them.
+func CanApproveRequest(user model.User, assigneeID *uint) bool {
+	if UserHasRole(user, model.DefaultAdminRole.Name) {
+		return true
+	}
+	if !IsApprover(user) {
+		return false
+	}
+	if assigneeID == nil {
+		return false
+	}
+	return *assigneeID == user.ID
 }

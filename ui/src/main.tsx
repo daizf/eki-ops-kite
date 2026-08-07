@@ -6,6 +6,7 @@ import './index.css'
 import './i18n'
 
 import { AppearanceProvider } from './components/appearance-provider'
+import { ApprovalProvider } from './contexts/approval-context'
 import { AuthProvider } from './contexts/auth-context'
 import { SidebarConfigProvider } from './contexts/sidebar-config-context'
 import { QueryProvider } from './lib/query-provider'
@@ -20,9 +21,11 @@ createRoot(document.getElementById('root')!).render(
         defaultFont="maple"
       >
         <AuthProvider>
-          <SidebarConfigProvider>
-            <RouterProvider router={router} />
-          </SidebarConfigProvider>
+          <ApprovalProvider>
+            <SidebarConfigProvider>
+              <RouterProvider router={router} />
+            </SidebarConfigProvider>
+          </ApprovalProvider>
         </AuthProvider>
       </AppearanceProvider>
     </QueryProvider>

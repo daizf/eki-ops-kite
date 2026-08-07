@@ -140,7 +140,8 @@ func (h *ResourceApplyHandler) ApplyResource(c *gin.Context) {
 			errMessage = err.Error()
 		}
 		model.DB.Create(&model.ResourceHistory{
-			ClusterName:   cs.Name,
+			ClusterID:   cs.ClusterID,
+			ClusterName: cs.Name,
 			ResourceType:  resource,
 			ResourceName:  obj.GetName(),
 			Namespace:     obj.GetNamespace(),

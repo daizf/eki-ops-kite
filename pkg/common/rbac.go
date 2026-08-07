@@ -6,6 +6,7 @@ const (
 	VerbGet    Verb = "get"
 	VerbCreate Verb = "create"
 	VerbUpdate Verb = "update"
+	VerbPatch  Verb = "patch"
 	VerbDelete Verb = "delete"
 	VerbLog    Verb = "log"
 	VerbExec   Verb = "exec"

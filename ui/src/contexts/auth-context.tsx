@@ -21,6 +21,7 @@ import { withSubPath } from '@/lib/subpath'
 
 interface User extends AuthUser {
   isAdmin(): boolean
+  isApprover(): boolean
 
   Key(): string
 }
@@ -73,6 +74,12 @@ function normalizeUser(user: AuthUser): User {
     isAdmin() {
       return (
         this.roles?.some((role: { name: string }) => role.name === 'admin') ||
+        false
+      )
+    },
+    isApprover() {
+      return (
+        this.roles?.some((role: { name: string }) => role.name === 'approver') ||
         false
       )
     },

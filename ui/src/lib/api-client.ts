@@ -2,6 +2,38 @@
 import { appendCurrentClusterHeader } from './current-cluster'
 import { withSubPath } from './subpath'
 
+export interface ApprovalAvailableError extends Error {
+  approvalInfo?: Record<string, unknown>
+  originalBody?: unknown
+}
+
+export interface ApiError extends Error {
+  status?: number
+  body?: Record<string, unknown>
+}
+
+export function isApprovalAvailableError(
+  err: unknown
+): err is ApprovalAvailableError {
+  return (
+    err instanceof Error &&
+    (err as ApprovalAvailableError).approvalInfo !== undefined
+  )
+}
+
+type ApprovalErrorCallback = (
+  info: Record<string, unknown>,
+  body?: unknown
+) => void
+
+let approvalErrorCallback: ApprovalErrorCallback | null = null
+
+export function setApprovalErrorCallback(
+  callback: ApprovalErrorCallback | null
+) {
+  approvalErrorCallback = callback
+}
+
 export interface ApiRequestOptions extends RequestInit {
   retryOnUnauthorized?: boolean
 }
@@ -90,9 +122,24 @@ class ApiClient {
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}))
-      throw new Error(
+      if (
+        response.status === 403 &&
+        errorData.approvalAvailable
+      ) {
+        const err = new Error(
+          errorData.error || 'Forbidden'
+        ) as ApprovalAvailableError
+        err.approvalInfo = errorData
+        err.originalBody = options.body
+        approvalErrorCallback?.(errorData, options.body)
+        throw err
+      }
+      const err = new Error(
         errorData.error || `HTTP error! status: ${response.status}`
-      )
+      ) as ApiError
+      err.status = response.status
+      err.body = errorData
+      throw err
     }
 
     const contentType = response.headers.get('content-type')

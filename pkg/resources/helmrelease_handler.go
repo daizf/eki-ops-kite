@@ -417,7 +417,7 @@ func (h *HelmReleaseHandler) Rollback(c *gin.Context) {
 func (h *HelmReleaseHandler) recordHistory(c *gin.Context, opType, name, namespace string, prev, curr *release.Release, success bool, err error) {
 	cs := c.MustGet("cluster").(*cluster.ClientSet)
 	user := c.MustGet("user").(model.User)
-	helmutil.RecordReleaseHistory(cs.Name, user.ID, "manual", opType, name, namespace, prev, curr, success, err)
+	helmutil.RecordReleaseHistory(cs.ClusterID, cs.Name, user.ID, "manual", opType, name, namespace, prev, curr, success, err)
 }
 
 func (h *HelmReleaseHandler) list(c *gin.Context, namespace string, details bool) (*helmutil.HelmReleaseList, error) {

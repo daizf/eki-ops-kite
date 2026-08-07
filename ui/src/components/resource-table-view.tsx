@@ -157,7 +157,7 @@ export function ResourceTableView<T>({
             isLoading && dataLength > 0 ? 'opacity-75' : 'opacity-100'
           }`}
         >
-          {emptyState || (
+          {dataLength === 0 ? emptyState : (
             <div
               className={cn(
                 'relative overflow-auto scrollbar-hide',

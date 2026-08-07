@@ -28,6 +28,7 @@ func recordResourceHistory(cs *cluster.ClientSet, user pkgmodel.User, kind, name
 	}
 
 	history := pkgmodel.ResourceHistory{
+		ClusterID:       cs.ClusterID,
 		ClusterName:     cs.Name,
 		ResourceType:    kind,
 		ResourceName:    name,

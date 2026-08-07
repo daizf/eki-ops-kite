@@ -2,10 +2,12 @@ package main
 
 import (
 	"context"
+	"time"
 
 	"github.com/gin-contrib/gzip"
 	"github.com/gin-gonic/gin"
 	"github.com/zxh326/kite/internal"
+	"github.com/zxh326/kite/pkg/approval"
 	"github.com/zxh326/kite/pkg/cluster"
 	"github.com/zxh326/kite/pkg/common"
 	"github.com/zxh326/kite/pkg/esk"
@@ -48,7 +50,22 @@ func initializeApp(ctx context.Context) (*cluster.ClusterManager, error) {
 	esk.StartSyncer(ctx)
 	kcs.StartSyncer(ctx)
 	scheduler.Start(ctx, cm)
+	approval.Initialize(cm)
+	go startApprovalScanner(ctx)
 	return cm, nil
+}
+
+func startApprovalScanner(ctx context.Context) {
+	ticker := time.NewTicker(10 * time.Second)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			approval.ScanAndExecute(ctx)
+		}
+	}
 }
 
 func buildEngine(cm *cluster.ClusterManager) *gin.Engine {

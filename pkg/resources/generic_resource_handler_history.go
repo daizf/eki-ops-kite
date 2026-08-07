@@ -29,13 +29,13 @@ func (h *GenericResourceHandler[T, V]) ListHistory(c *gin.Context) {
 	}
 
 	var total int64
-	if err := model.DB.Model(&model.ResourceHistory{}).Where("cluster_name = ? AND resource_type = ? AND resource_name = ? AND namespace = ?", cs.Name, h.name, resourceName, namespace).Count(&total).Error; err != nil {
+	if err := model.DB.Model(&model.ResourceHistory{}).Where("cluster_id = ? AND resource_type = ? AND resource_name = ? AND namespace = ?", cs.ClusterID, h.name, resourceName, namespace).Count(&total).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 
 	history := []model.ResourceHistory{}
-	if err := model.DB.Preload("Operator").Where("cluster_name = ? AND resource_type = ? AND resource_name = ? AND namespace = ?", cs.Name, h.name, resourceName, namespace).Order("created_at DESC").Offset((page - 1) * pageSize).Limit(pageSize).Find(&history).Error; err != nil {
+	if err := model.DB.Preload("Operator").Where("cluster_id = ? AND resource_type = ? AND resource_name = ? AND namespace = ?", cs.ClusterID, h.name, resourceName, namespace).Order("created_at DESC").Offset((page - 1) * pageSize).Limit(pageSize).Find(&history).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}

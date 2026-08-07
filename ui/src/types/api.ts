@@ -721,6 +721,7 @@ export interface APIKey {
 // Resource History types
 export interface ResourceHistory {
   id: number
+  clusterId: string
   clusterName: string
   resourceType: string
   resourceName: string

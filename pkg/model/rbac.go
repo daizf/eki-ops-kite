@@ -58,6 +58,17 @@ var (
 		Namespaces:        []string{"*"},
 		Verbs:             []string{"get", "log"},
 	}
+	DefaultApproverRole = Role{
+		Name:              "approver",
+		Description:       "Approver role for approving approval requests",
+		IsSystem:          true,
+		Clusters:          []string{"*"},
+		ClusterCategories: []string{"*"},
+		ClusterTags:       []string{"*"},
+		Resources:         []string{"*"},
+		Namespaces:        []string{"*"},
+		Verbs:             []string{"get", "log"},
+	}
 )
 
 func GetRoleByName(name string) (*Role, error) {
@@ -88,6 +99,9 @@ func InitDefaultRole() error {
 		return err
 	}
 	if err = DB.Where("name = ?", DefaultViewerRole.Name).FirstOrCreate(&DefaultViewerRole).Error; err != nil {
+		return err
+	}
+	if err = DB.Where("name = ?", DefaultApproverRole.Name).FirstOrCreate(&DefaultApproverRole).Error; err != nil {
 		return err
 	}
 	return nil

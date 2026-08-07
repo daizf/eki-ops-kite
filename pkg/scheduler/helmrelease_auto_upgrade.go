@@ -80,6 +80,7 @@ func (e *helmReleaseAutoUpgradeExecutor) Run(ctx context.Context, task model.Sch
 	success := false
 	defer func() {
 		helmutil.RecordReleaseHistory(
+			cs.ClusterID,
 			cs.Name,
 			task.CreatorID,
 			"auto",

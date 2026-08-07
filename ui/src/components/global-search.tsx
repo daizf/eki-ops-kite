@@ -214,6 +214,28 @@ export function GlobalSearch({ open, onOpenChange }: GlobalSearchProps) {
             },
           ]
         : []),
+      {
+        id: 'my-approvals',
+        title: t('settings.tabs.myApprovals', 'My Approvals'),
+        url: '/dashboard/settings?tab=my-approvals',
+        Icon: IconSettings,
+        groupLabel: 'Settings',
+        searchText: `${t('settings.tabs.myApprovals', 'My Approvals')} approval`.toLowerCase(),
+        isPinned: false,
+      },
+      ...(user?.isAdmin() || user?.isApprover()
+        ? [
+            {
+              id: 'approvals',
+              title: t('settings.tabs.approvals', 'Approval'),
+              url: '/dashboard/settings?tab=approvals',
+              Icon: IconSettings,
+              groupLabel: 'Settings',
+              searchText: `${t('settings.tabs.approvals', 'Approval')} approval management`.toLowerCase(),
+              isPinned: false,
+            },
+          ]
+        : []),
     ]
 
     if (!config) {

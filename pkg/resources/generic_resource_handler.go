@@ -72,6 +72,7 @@ func (h *GenericResourceHandler[T, V]) recordHistory(c *gin.Context, opType stri
 	}
 
 	history := model.ResourceHistory{
+		ClusterID:     cs.ClusterID,
 		ClusterName:   cs.Name,
 		ResourceType:  h.name,
 		ResourceName:  curr.GetName(),

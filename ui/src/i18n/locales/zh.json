@@ -146,7 +146,7 @@
       "minReadySeconds": "最短就绪时间",
       "mounts": "挂载",
       "name": "名称",
-      "namespace": "Namespace",
+      "namespace": "命名空间",
       "namespaces": "Namespaces",
       "node": "节点",
       "object": "对象",
@@ -184,6 +184,7 @@
       "relatedResources": "相关资源",
       "replicas": "副本数",
       "resource": "资源",
+      "resourceName": "资源名称",
       "resources": "资源",
       "resourceVersion": "资源版本",
       "restart": "重启",
@@ -318,6 +319,7 @@
     },
     "values": {
       "allClusters": "所有集群",
+      "allPools": "所有资源池",
       "allOperations": "所有操作",
       "allRoles": "所有角色",
       "allUsers": "所有用户",
@@ -753,6 +755,7 @@
       "get": "查看",
       "create": "创建",
       "update": "更新",
+      "patch": "修补",
       "delete": "删除",
       "log": "查看日志",
       "exec": "执行"
@@ -768,7 +771,11 @@
       "oauth": "认证",
       "rbac": "RBAC",
       "users": "用户",
-      "apikeys": "API 密钥"
+      "apikeys": "API 密钥",
+      "templates": "模板",
+      "audit": "审计日志",
+      "myApprovals": "我的工单",
+      "approvals": "审批管理"
     }
   },
   "generalManagement": {
@@ -943,7 +950,7 @@
       "empty": "没有集群匹配选中的筛选条件",
       "clearFilters": "清除",
       "searchPlaceholder": "按名称、集群 ID 或标签搜索...",
-      "allPools": "全部资源池",
+      "allPools": "所有资源池",
       "allCategories": "全部分类",
       "showing": "显示",
       "summary": "共 {{total}} 个集群，当前显示 {{shown}} 个"
@@ -1493,6 +1500,88 @@
     },
     "placeholders": {
       "selectChart": "选择 Chart..."
+    }
+  },
+  "approval": {
+    "title": "审批工单",
+    "noPermission": "无操作权限",
+    "noPermissionDesc": "您没有权限执行 {{verb}} {{resource}}",
+    "createButton": "提交审批工单",
+    "reasonLabel": "申请备注",
+    "reasonPlaceholder": "请说明申请原因...",
+    "rejectReason": "驳回原因",
+    "handleNote": "处理备注",
+    "assignee": "审批人",
+    "assigneePlaceholder": "选择审批人",
+    "assigneeAdmin": "管理员",
+    "assigneeApprover": "审批人",
+    "requester": "申请人",
+    "actualApprover": "实际批准人",
+    "myApprovals": "我的工单",
+    "myApprovalsDesc": "查看您提交的所有审批请求",
+    "management": "审批管理",
+    "managementDescAdmin": "审核并批准所有审批请求",
+    "managementDescApprover": "审核并批准分配给您的审批请求",
+    "status": {
+      "pending": "待审批",
+      "approved": "已批准",
+      "rejected": "已驳回",
+      "cancelled": "已撤回",
+      "executing": "执行中",
+      "executed": "已执行",
+      "failed": "执行失败",
+      "skipped": "已跳过"
+    },
+    "version": {
+      "matched": "版本一致",
+      "drifted": "版本漂移",
+      "missing": "资源不存在",
+      "created": "资源已存在",
+      "executed": "已执行"
+    },
+    "sections": {
+      "versionStatus": "版本状态(实时)",
+      "requestReason": "申请备注",
+      "history": "审批历史",
+      "execResult": "执行结果"
+    },
+    "approveDrift": {
+      "title": "检测到版本漂移",
+      "description": "自工单创建以来资源已发生变化。批准操作将把原始提议应用到当前状态。",
+      "confirmApprove": "仍然批准"
+    },
+    "action": {
+      "approve": "批准",
+      "reject": "驳回",
+      "cancel": "撤回",
+      "forceExecute": "强制执行",
+      "viewDetail": "查看详情"
+    },
+    "execute": {
+      "executeMode": "执行方式",
+      "immediate": "立即执行",
+      "scheduled": "定时执行",
+      "scheduledAt": "计划执行时间",
+      "scheduleHint": "建议在业务低峰期执行"
+    },
+    "diff": {
+      "title": "YAML 变更预览",
+      "viewFull": "查看完整 Diff",
+      "viewCurrent": "查看当前 YAML",
+      "operationType": "操作类型",
+      "snapshotVersion": "审批时版本",
+      "currentVersion": "当前版本"
+    },
+    "messages": {
+      "created": "工单 #{{id}} 已创建",
+      "approved": "已批准",
+      "rejected": "已驳回",
+      "cancelled": "已撤回",
+      "forceExecuted": "强制执行已触发"
+    },
+    "errors": {
+      "cannotAssignSelf": "不能审批自己的工单",
+      "invalidAssignee": "所选用户没有审批权限"
     }
   }
 }

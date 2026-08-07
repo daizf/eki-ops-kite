@@ -52,7 +52,7 @@ func ListAuditLogs(c *gin.Context) {
 		query = query.Where("operator_id = ?", operatorID)
 	}
 	if clusterName != "" {
-		query = query.Where("cluster_name = ?", clusterName)
+		query = query.Where("cluster_id = ?", clusterName)
 	}
 	if resourceType != "" {
 		query = query.Where("resource_type = ?", resourceType)

@@ -127,6 +127,8 @@ func InitDB() {
 		SyncLock{},
 		HelmRepository{},
 		ScheduledTask{},
+		ApprovalRequest{},
+		ApprovalAction{},
 	}
 	for _, model := range models {
 		err = DB.AutoMigrate(model)

@@ -9,6 +9,7 @@ import (
 	"github.com/zxh326/kite/pkg/ai"
 	"github.com/zxh326/kite/pkg/apikeys"
 	"github.com/zxh326/kite/pkg/audit"
+	"github.com/zxh326/kite/pkg/approval"
 	"github.com/zxh326/kite/pkg/auth"
 	"github.com/zxh326/kite/pkg/cluster"
 	"github.com/zxh326/kite/pkg/helm"
@@ -153,6 +154,22 @@ func registerProtectedRoutes(r *gin.RouterGroup, authHandler *auth.AuthHandler, 
 	api := r.Group("/api/v1")
 	api.GET("/clusters", authHandler.RequireAuth(), cm.GetClusterList)
 	api.GET("/watermark", authHandler.RequireAuth(), ai.HandleGetWatermarkConfig)
+
+	approvalHandler := approval.NewHandler()
+	approvalGroup := api.Group("/approvals")
+	approvalGroup.Use(authHandler.RequireAuth())
+	approvalGroup.GET("/", approvalHandler.List)
+	approvalGroup.POST("/", approvalHandler.Create)
+	approvalGroup.GET("/assignees", approvalHandler.ListAssignees)
+	approvalGroup.GET("/pending-count", approvalHandler.PendingCount)
+	approvalGroup.GET("/:id", approvalHandler.Get)
+	approvalGroup.POST("/:id/cancel", approvalHandler.Cancel)
+	approvalGroup.POST("/:id/approve", approvalHandler.Approve)
+	approvalGroup.POST("/:id/reject", approvalHandler.Reject)
+	approvalGroup.POST("/:id/force-execute", approvalHandler.ForceExecute)
+	approvalGroup.GET("/:id/version-status", approvalHandler.VersionStatus)
+	approvalGroup.GET("/:id/diff", approvalHandler.Diff)
+
 	api.Use(authHandler.RequireAuth(), middleware.ClusterMiddleware(cm))
 
 	api.GET("/overview", system.GetOverview)

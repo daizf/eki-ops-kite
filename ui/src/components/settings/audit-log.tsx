@@ -9,7 +9,7 @@ import {
 import { useTranslation } from 'react-i18next'
 
 import { ResourceHistory } from '@/types/api'
-import { useAuditLogs, useClusterList, useUserList } from '@/lib/api'
+import { useAuditLogs, useClusterList, usePoolList, useUserList } from '@/lib/api'
 import { formatDate } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -41,6 +41,7 @@ export function AuditLog() {
   const [searchQuery, setSearchQuery] = useState('')
   const [operationFilter, setOperationFilter] = useState('')
   const [clusterFilter, setClusterFilter] = useState('')
+  const [poolFilter, setPoolFilter] = useState('')
   const [selectedHistory, setSelectedHistory] =
     useState<ResourceHistory | null>(null)
   const [isDiffOpen, setIsDiffOpen] = useState(false)
@@ -48,7 +49,16 @@ export function AuditLog() {
 
   const { data: usersData } = useUserList(1, 200)
   const { data: clusters = [] } = useClusterList()
+  const { data: pools = [] } = usePoolList()
   const showCluster = clusters.length > 1
+  const showPool = pools.length > 0
+  const visibleClusters = useMemo(
+    () =>
+      poolFilter
+        ? clusters.filter((c) => c.poolId === poolFilter)
+        : clusters,
+    [clusters, poolFilter]
+  )
   const {
     data: auditData,
     isLoading,
@@ -92,6 +102,21 @@ export function AuditLog() {
     setPagination((prev) => ({ ...prev, pageIndex: 0 }))
     setClusterFilter(value === 'all' ? '' : value)
   }, [])
+
+  const handlePoolChange = useCallback((value: string) => {
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }))
+    setPoolFilter(value === 'all' ? '' : value)
+    setClusterFilter('')
+  }, [])
+
+  useEffect(() => {
+    if (
+      clusterFilter &&
+      !visibleClusters.some((c) => c.clusterId === clusterFilter)
+    ) {
+      setClusterFilter('')
+    }
+  }, [visibleClusters, clusterFilter])
 
   const getOperationTypeColor = (operationType: string) => {
     switch (operationType.toLowerCase()) {
@@ -189,9 +214,14 @@ export function AuditLog() {
               id: 'cluster',
               header: t('common.fields.cluster', 'Cluster'),
               cell: ({ row }: { row: { original: ResourceHistory } }) => (
-                <span className="text-sm text-muted-foreground">
-                  {row.original.clusterName || '-'}
-                </span>
+                <div className="text-sm">
+                  <div className="font-medium">
+                    {row.original.clusterName || '-'}
+                  </div>
+                  <div className="text-xs text-muted-foreground">
+                    {row.original.clusterId || '-'}
+                  </div>
+                </div>
               ),
             },
           ]
@@ -351,6 +381,28 @@ export function AuditLog() {
                 </SelectItem>
               </SelectContent>
             </Select>
+            {showPool && (
+              <Select
+                value={poolFilter || 'all'}
+                onValueChange={handlePoolChange}
+              >
+                <SelectTrigger className="w-44">
+                  <SelectValue
+                    placeholder={t('common.values.allPools', 'All Pools')}
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">
+                    {t('common.values.allPools', 'All Pools')}
+                  </SelectItem>
+                  {pools.map((pool) => (
+                    <SelectItem key={pool.poolId} value={pool.poolId}>
+                      {pool.poolName}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
             {showCluster && (
               <Select
                 value={clusterFilter || 'all'}
@@ -365,9 +417,18 @@ export function AuditLog() {
                   <SelectItem value="all">
                     {t('common.values.allClusters', 'All clusters')}
                   </SelectItem>
-                  {clusters.map((cluster) => (
-                    <SelectItem key={cluster.name} value={cluster.name}>
-                      {cluster.name}
+                  {visibleClusters.map((cluster) => (
+                    <SelectItem
+                      key={cluster.clusterId}
+                      value={cluster.clusterId}
+                      title={cluster.clusterId}
+                    >
+                      <div className="flex flex-col">
+                        <span className="font-medium">{cluster.name}</span>
+                        <span className="text-xs text-muted-foreground">
+                          {cluster.clusterId.slice(0, 8)}
+                        </span>
+                      </div>
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -408,6 +469,7 @@ export function AuditLog() {
             Boolean(operatorId) ||
             Boolean(searchQuery) ||
             Boolean(operationFilter) ||
+            Boolean(poolFilter) ||
             (showCluster && Boolean(clusterFilter))
           }
           filteredRowCount={filteredRowCount}

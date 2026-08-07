@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import Icon from '@/assets/icon.svg'
-import { useAuth } from '@/contexts/auth-context'
 import { Search, Settings } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -28,8 +27,6 @@ export function ClusterSearch() {
   const clusterContext = useClusterContext()
   const { clusters, isLoading, setCurrentCluster, currentCluster } =
     clusterContext
-  const { user } = useAuth()
-  const isAdmin = user?.isAdmin() ?? false
   const [searchQuery, setSearchQuery] = useState('')
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
@@ -134,16 +131,14 @@ export function ClusterSearch() {
           </div>
           <div className="flex-1" />
           <div className="flex items-center gap-2">
-            {isAdmin && (
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => navigate('/settings')}
-              >
-                <Settings className="h-5 w-5" />
-                <span className="sr-only">Settings</span>
-              </Button>
-            )}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => navigate('/dashboard/settings')}
+            >
+              <Settings className="h-5 w-5" />
+              <span className="sr-only">Settings</span>
+            </Button>
             <LanguageToggle />
             <ModeToggle />
             <UserMenu />

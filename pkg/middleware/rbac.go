@@ -33,19 +33,60 @@ func RBACMiddleware() gin.HandlerFunc {
 		canAccess := rbac.CanAccess(user, resource, verbs, cs.Name, ns)
 		if canAccess {
 			c.Next()
-		} else {
-			c.AbortWithStatusJSON(http.StatusForbidden,
-				gin.H{"error": rbac.NoAccess(user.Key(), verbs, resource, ns, cs.Name)})
+			return
 		}
+
+if isWriteVerb(verbs) {
+		name := extractResourceName(c.Request.URL.Path)
+		resourceKind := resource
+		if meta := common.LookupResource(resource); meta != nil {
+			resourceKind = meta.Kind
+		}
+		c.AbortWithStatusJSON(http.StatusForbidden, gin.H{
+			"error":             rbac.NoAccess(user.Key(), verbs, resource, ns, cs.Name),
+			"approvalAvailable": true,
+			"cluster":           cs.Name,
+			"clusterID":         cs.ClusterID,
+			"namespace":         ns,
+			"resource":          resource,
+			"resourceKind":      resourceKind,
+			"name":              name,
+			"verb":              verbs,
+			"method":            c.Request.Method,
+			"url":               c.Request.URL.Path,
+		})
+		return
 	}
+
+		c.AbortWithStatusJSON(http.StatusForbidden,
+			gin.H{"error": rbac.NoAccess(user.Key(), verbs, resource, ns, cs.Name)})
+	}
+}
+
+func isWriteVerb(verb string) bool {
+	switch verb {
+	case string(common.VerbCreate), string(common.VerbUpdate), string(common.VerbPatch), string(common.VerbDelete):
+		return true
+	}
+	return false
+}
+
+func extractResourceName(urlPath string) string {
+	parts := strings.Split(strings.TrimSuffix(urlPath, "/"), "/")
+	if len(parts) == 0 {
+		return ""
+	}
+	return parts[len(parts)-1]
 }
 
 func method2verb(method string) string {
 	switch method {
 	case http.MethodPost:
 		return string(common.VerbCreate)
-	case http.MethodPut, http.MethodPatch:
+	case http.MethodPut:
 		return string(common.VerbUpdate)
+	case http.MethodPatch:
+		return string(common.VerbPatch)
 	default:
 		return strings.ToLower(method)
 	}

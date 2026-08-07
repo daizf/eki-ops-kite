@@ -184,6 +184,7 @@
       "relatedResources": "Related Resources",
       "replicas": "Replicas",
       "resource": "Resource",
+      "resourceName": "Resource Name",
       "resources": "Resources",
       "resourceVersion": "Resource Version",
       "restart": "Restart",
@@ -318,6 +319,7 @@
     },
     "values": {
       "allClusters": "All clusters",
+      "allPools": "All Pools",
       "allOperations": "All operations",
       "allRoles": "All roles",
       "allUsers": "All users",
@@ -743,6 +745,7 @@
       "get": "Get",
       "create": "Create",
       "update": "Update",
+      "patch": "Patch",
       "delete": "Delete",
       "log": "View Logs",
       "exec": "Execute"
@@ -760,7 +763,9 @@
       "users": "User",
       "apikeys": "API Keys",
       "templates": "Templates",
-      "audit": "Audit"
+      "audit": "Audit",
+      "myApprovals": "My Approvals",
+      "approvals": "Approval"
     }
   },
   "generalManagement": {
@@ -1403,6 +1408,88 @@
     },
     "placeholders": {
       "selectChart": "Select a chart..."
+    }
+  },
+  "approval": {
+    "title": "Approval Request",
+    "noPermission": "No Permission",
+    "noPermissionDesc": "You don't have permission to {{verb}} {{resource}}",
+    "createButton": "Submit approval request",
+    "reasonLabel": "Request reason",
+    "reasonPlaceholder": "Please explain the reason for this request...",
+    "rejectReason": "Reject reason",
+    "handleNote": "Handle note",
+    "assignee": "Approver",
+    "assigneePlaceholder": "Select approver",
+    "assigneeAdmin": "Admin",
+    "assigneeApprover": "Approver",
+    "requester": "Requester",
+    "actualApprover": "Actual approver",
+    "myApprovals": "My Approvals",
+    "myApprovalsDesc": "View your submitted approval requests",
+    "management": "Approval Management",
+    "managementDescAdmin": "Review and approve all approval requests",
+    "managementDescApprover": "Review and approve requests assigned to you",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "executing": "Executing",
+      "executed": "Executed",
+      "failed": "Failed",
+      "skipped": "Skipped"
+    },
+    "version": {
+      "matched": "Version current",
+      "drifted": "Version drift",
+      "missing": "Resource not found",
+      "created": "Resource already exists",
+      "executed": "Executed"
+    },
+    "sections": {
+      "versionStatus": "Version Status (realtime)",
+      "requestReason": "Request Reason",
+      "history": "Approval Timeline",
+      "execResult": "Execution Result"
+    },
+    "approveDrift": {
+      "title": "Version Drift Detected",
+      "description": "The resource has changed since the ticket was created. Approving will apply the original proposed change to the current state.",
+      "confirmApprove": "Approve Anyway"
+    },
+    "action": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "cancel": "Cancel",
+      "forceExecute": "Force execute",
+      "viewDetail": "View details"
+    },
+    "execute": {
+      "executeMode": "Execute mode",
+      "immediate": "Execute immediately",
+      "scheduled": "Scheduled execution",
+      "scheduledAt": "Scheduled time",
+      "scheduleHint": "Recommended during low-traffic hours"
+    },
+    "diff": {
+      "title": "YAML Change Preview",
+      "viewFull": "View full diff",
+      "viewCurrent": "View current YAML",
+      "operationType": "Operation type",
+      "snapshotVersion": "Snapshot version",
+      "currentVersion": "Current version"
+    },
+    "messages": {
+      "created": "Approval request #{{id}} created",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "forceExecuted": "Force execute triggered"
+    },
+    "errors": {
+      "cannotAssignSelf": "Cannot assign to yourself",
+      "invalidAssignee": "Selected user is not an approver"
     }
   }
 }
